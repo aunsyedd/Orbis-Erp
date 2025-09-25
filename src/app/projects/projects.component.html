@@ -1,0 +1,115 @@
+<!-- ✅ Loader -->
+<div *ngIf="loading"
+     class="d-flex justify-content-center align-items-center loader-container"
+     @fadeInOut>
+  <div class="spinner-grow text-primary pulse" role="status">
+    <span class="sr-only"></span>
+  </div>
+</div>
+
+<!-- ✅ Projects Section -->
+<div *ngIf="!loading" @fadeInOut>
+  <h2>CRUDs / Table</h2>
+
+
+
+
+
+<!-- ➕ Add Project Form -->
+<div style="display: flex; gap: 15px; margin-bottom: 20px; flex-wrap: wrap;">
+
+  <!-- Project Name -->
+  <mat-form-field appearance="outline" style="flex: 1;">
+    <mat-label>Project Name</mat-label>
+    <input matInput [(ngModel)]="newProject.name" name="projectName">
+  </mat-form-field>
+
+  <!-- Manager Dropdown -->
+  <mat-form-field appearance="outline" style="flex: 1;">
+    <mat-label>Manager</mat-label>
+    <mat-select [(ngModel)]="newProject.manager" name="projectManager">
+      <mat-option *ngFor="let m of managers" [value]="m">{{ m}}</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <!-- Status Dropdown -->
+  <mat-form-field appearance="outline" style="flex: 1;">
+    <mat-label>Status</mat-label>
+    <mat-select [(ngModel)]="newProject.status" name="projectStatus">
+      <mat-option *ngFor="let s of statuses" [value]="s">{{ s }}</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <!-- Add Button -->
+  <button mat-raised-button color="primary" (click)="addProject()">
+    <mat-icon>add</mat-icon> Add Project
+  </button>
+</div>
+
+
+
+
+
+<!-- 📊 Projects Table -->
+<div class="table-container">
+  <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8 full-width-table">
+
+    <!-- ID Column -->
+    <ng-container matColumnDef="id">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> ID </th>
+      <td mat-cell *matCellDef="let project"> {{project.id}} </td>
+    </ng-container>
+
+    <!-- Name Column -->
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Project Name </th>
+      <td mat-cell *matCellDef="let project"> {{project.name}} </td>
+    </ng-container>
+
+    <!-- Manager Column -->
+    <ng-container matColumnDef="manager">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Manager </th>
+      <td mat-cell *matCellDef="let project"> {{project.manager}} </td>
+    </ng-container>
+
+    <!-- Status Column -->
+    <ng-container matColumnDef="status">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Status </th>
+      <td mat-cell *matCellDef="let project"> {{project.status}} </td>
+    </ng-container>
+
+    <!-- Actions Column -->
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef> Actions </th>
+      <td mat-cell *matCellDef="let project">
+        <button mat-icon-button color="primary" (click)="editProject(project)">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button color="warn" (click)="deleteProject(project.id)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <!-- Header Row -->
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+
+    <!-- Data Row -->
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+</div>
+
+
+  <!-- 📌 Paginator -->
+  <mat-paginator [pageSizeOptions]="[5, 10, 20, 100]" [pageSize]="20" showFirstLastButtons></mat-paginator>
+
+  <!-- ✅ Footer -->
+  <footer style="text-align: center; margin-top: 20px; padding: 15px; font-size: 14px; color: #666;">
+    Designed and Developed with ❤️ by
+    <a href="https://next-algo.com/" target="_blank" style="text-decoration: none; color: #5173bd; font-weight: 500;">
+      Next Algo
+    </a>
+    <br>
+    © {{ currentYear }} Next Algo. All Rights Reserved.
+  </footer>
+</div>

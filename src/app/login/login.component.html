@@ -1,0 +1,48 @@
+<div class="login-container" [@fadeSlideIn]>
+  <mat-card class="login-card" [@cardAnimation]>
+    <img src="../../assets/aa.png" alt="TCL Logo" class="logo" />
+
+    <h3 class="title">SIGN IN</h3>
+    <h4 class="title" style="margin-top: -17px;">Sign in to your account</h4>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label style="color: #fff;">Email</mat-label>
+        <input
+          style="color: #fff;"
+          matInput
+          type="email"
+          formControlName="email"
+          value="user@example.com"
+          required
+        />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label style="color: #fff;">Password</mat-label>
+        <input
+          style="color: #fff;"
+          matInput
+          type="password"
+          formControlName="password"
+          value="123456"
+          required
+        />
+      </mat-form-field>
+
+      <button
+        mat-raised-button
+        style="background: #213baf; color: white;"
+        class="full-width tcl-button"
+        type="submit"
+        [@buttonPulse]
+      >
+        Login
+      </button>
+    </form>
+
+    <p class="signup-text">
+      Don't have an account? <a href="#">Sign up</a>
+    </p>
+  </mat-card>
+</div>

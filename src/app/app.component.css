@@ -1,0 +1,19 @@
+.sidenav-container {
+  height: 100vh;
+}
+
+mat-sidenav {
+  width: 220px;
+}
+
+.toolbar-title {
+  margin-left: 8px;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.page-content {
+  padding: 16px;
+}

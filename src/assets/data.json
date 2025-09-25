@@ -1,0 +1,46 @@
+{
+  "projects": [
+    {
+      "id": "1",
+      "name": "Govt Website Redesign",
+      "manager": "Umer",
+      "status": "In Progress"
+    },
+    {
+      "id": "2",
+      "name": "Mobile Banking App",
+      "manager": "Bilal",
+      "status": "Completed"
+    },
+    {
+      "id": "3",
+      "name": "ERP Integration (UBL)",
+      "manager": "Umer",
+      "status": "Pending"
+    },
+    {
+      "id": "4",
+      "name": "Marketing Campaign (Jazz)",
+      "manager": "Rizwan",
+      "status": "In Progress"
+    },
+    {
+      "id": "6",
+      "name": "E-Commerce Platform (Daraz)",
+      "manager": "Hamza",
+      "status": "Pending"
+    },
+    {
+      "id": "7",
+      "name": "Next Algo Website Modification ",
+      "manager": "Afshal Athar",
+      "status": "In Progress"
+    },
+    {
+      "id": "6",
+      "name": "Next Algo Website Modification ",
+      "manager": "Afshal",
+      "status": "In Progress"
+    }
+  ]
+}

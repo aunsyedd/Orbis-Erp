@@ -1,0 +1,73 @@
+<!-- Full-page login -->
+<ng-container *ngIf="!showSidenav" [@fadeSlideIn]>
+  <router-outlet></router-outlet>
+</ng-container>
+
+<!-- Sidenav layout -->
+<mat-sidenav-container
+  class="sidenav-container"
+  *ngIf="showSidenav"
+  [@fadeSlideIn]
+>
+  <mat-sidenav
+    #sidenav
+    mode="side"
+    opened
+    style="background-color: gray; color: white; width: 250px;"
+    [@slideInLeft]
+  >
+    <!-- Toolbar with Logo -->
+    <mat-toolbar
+      style="background-color: gray; color: white; height: 150px; justify-content: center; align-items: center;"
+    >
+      <img src="assets/aa.png" alt="Logo" style="height: 89px; margin-bottom: 60px;" />
+    </mat-toolbar>
+
+    <!-- Menu Items -->
+    <mat-nav-list style="color: white;">
+      <a mat-list-item routerLink="/dashboard" routerLinkActive="active-link">
+        <mat-icon>dashboard</mat-icon>
+        <span style="margin-left: 10px;">Dashboard</span>
+      </a>
+      <a mat-list-item routerLink="/projects" routerLinkActive="active-link">
+        <mat-icon>work</mat-icon>
+        <span style="margin-left: 10px;">Projects</span>
+      </a>
+      <a mat-list-item routerLink="/teams" routerLinkActive="active-link">
+        <mat-icon>group</mat-icon>
+        <span style="margin-left: 10px;">Team Of Next Algo</span>
+      </a>
+      <a mat-list-item routerLink="/logout" (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        <span style="margin-left: 10px;">Logout</span>
+      </a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <!-- Main Content -->
+  <mat-sidenav-content [@fadeSlideIn]>
+    <mat-toolbar
+      style="color: #000000; display: flex; justify-content: space-between; align-items: center;"
+    >
+      <button mat-icon-button (click)="sidenav.toggle()">
+        <mat-icon>menu</mat-icon>
+      </button>
+
+      <div style="display: flex; justify-content: end;">
+        <button mat-icon-button>
+          <mat-icon matBadge="15" matBadgeColor="warn">home</mat-icon>
+        </button>
+        <button mat-icon-button>
+          <mat-icon>search</mat-icon>
+        </button>
+        <button mat-icon-button>
+          <mat-icon>language</mat-icon>
+        </button>
+      </div>
+    </mat-toolbar>
+
+    <div style="padding: 16px;" [@fadeSlideIn]>
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>
